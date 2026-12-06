@@ -52,18 +52,25 @@ if ($num_images == 0) {
         print $fh "<html>\n";
         print $fh "<head>\n";
         print $fh "<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n";
-        print $fh "<title>Image Gallery</title>\n";
-        print $fh '<!-- 
-   NOTE: As per requirements, NO CSS stylesheets or <style> tags are used.
-   Styling is implemented directly within HTML tags using deprecated attributes.
-   This includes framesets, tables for layout, and deprecated attributes 
-   such as bgcolor, border, align, width, height, color, etc.
--->
-</head>
-';
+        print $fh "<title>HTML4 Image Gallery</title>\n";
+        print $fh "</head>";
         print $fh "<body bgcolor=\"#FFFFFF\" text=\"#000000\" link=\"#0000FF\" vlink=\"#800080\" alink=\"#FF0000\">\n";
         print $fh "<h1>Photo Gallery</h1>\n";
         print $fh "<p>This gallery is generated automatically using Perl. It uses HTML 4.01 Transitional.</p>\n";
+		print $fh "<hr>\n";
+		
+		print $fh "<p>";
+        if ($page > 1) {
+            my $prev = $page - 1 == 1 ? $output_file : "gallery_" . ($page - 1) . ".html";
+            print $fh "<a href=\"$prev\">Previous</a> ";
+        }
+        if ($page < $num_pages) {
+            print $fh "<a href=\"gallery_" . ($page + 1) . ".html\">Next</a>";
+        }
+        print $fh "</p>\n";
+		
+		
+		
         print $fh "<table border=\"1\" cellpadding=\"5\" cellspacing=\"0\" width=\"100%\" bgcolor=\"#EEEEEE\">\n";
 
         # Generate the table: 4 pictures per row
@@ -90,7 +97,9 @@ if ($num_images == 0) {
             print $fh "<a href=\"gallery_" . ($page + 1) . ".html\">Next</a>";
         }
         print $fh "</p>\n";
+		print $fh "<hr>\n";
         print $fh "<p>Generated on " . $datetime . "</p>\n";
+		print $fh "<a href=\"https://github.com/SARSninja/html4-gallery\">https://github.com/SARSninja/html4-gallery</a>";
         print $fh "</body>\n";
         print $fh "</html>";
         close($fh);
