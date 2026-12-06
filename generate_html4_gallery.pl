@@ -72,6 +72,7 @@ if ($num_images == 0) {
             print $fh sprintf(
                 '<td align="center"><a href="%s"><img src="%s" alt="%s" border="2" width="300"></a></td>',
                 $page_images[$i],
+                $page_images[$i],
                 $page_images[$i]
             );
             print $fh "</tr>\n" if ($i + 1) % $per_row == 0 || $i == $#page_images;
